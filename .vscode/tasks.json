@@ -1,23 +1,59 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "build with g++",
-      "type": "shell",
-      "command": "g++",
-      "args": [
-        "-g",
-        "main.cpp",
-        "Item.cpp",
-        "Inventory.cpp",
-        "-o",
-        "inventory_app.exe"
-      ],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "problemMatcher": ["$gcc"]
-    }
-  ]
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Inventory App",
+            "type": "shell",
+            "command": "C:/msys64/usr/bin/bash.exe",
+            "args": [
+                "-lc",
+                "cd \"${workspaceFolder}\" && make all"
+            ],
+            "options": {
+                "shell": {
+                    "executable": "C:/msys64/usr/bin/bash.exe",
+                    "args": ["-lc"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "C:/msys64/usr/bin/bash.exe",
+            "args": [
+                "-lc",
+                "cd \"${workspaceFolder}\" && make clean"
+            ],
+            "options": {
+                "shell": {
+                    "executable": "C:/msys64/usr/bin/bash.exe",
+                    "args": ["-lc"]
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Rebuild",
+            "type": "shell",
+            "command": "C:/msys64/usr/bin/bash.exe",
+            "args": [
+                "-lc",
+                "cd \"${workspaceFolder}\" && make rebuild"
+            ],
+            "options": {
+                "shell": {
+                    "executable": "C:/msys64/usr/bin/bash.exe",
+                    "args": ["-lc"]
+                }
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        }
+    ]
 }

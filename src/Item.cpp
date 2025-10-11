@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Item.h"
-
-
+#include "nlohmann/json.hpp"
+using json = nlohmann::json;
 
 Item::Item(int id, const std::string& name, int quantity, double price)
     : id(id), name(name), quantity(quantity), price(price) {}
@@ -35,4 +35,21 @@ Item::Item(int id, const std::string& name, int quantity, double price)
                 << ", Quantity: " << quantity 
                 << ", Price: $" << price << std::endl;
     }
-    
+
+    json Item::toJson() const {
+        return json{
+            {"id", id},
+            {"name", name},
+            {"quantity", quantity},
+            {"price", price}
+        };
+    }
+
+    Item Item::fromJson(const json& j) {
+        return Item(
+            j.at("id").get<int>(),
+            j.at("name").get<std::string>(),
+            j.at("quantity").get<int>(),
+            j.at("price").get<double>()
+        );
+}

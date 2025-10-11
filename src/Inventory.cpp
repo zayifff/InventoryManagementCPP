@@ -2,6 +2,9 @@
 #include "Item.h"
 #include <iostream>
 #include <stdexcept>
+#include <fstream>
+#include "nlohmann/json.hpp"
+using json = nlohmann::json;
 
 void Inventory::addItem(const Item& item){
 
@@ -58,5 +61,43 @@ Item Inventory::findItemById(int id) const{
         return it -> second;
     }
     throw std::runtime_error("Item with ID: " + std::to_string(id) + " not found in Inventory !");
+
+}
+
+void Inventory::saveToFile(const std::string& filename) const{
+    json j;
+    j["items"] = json::array();
+    for(const auto& pair : itemMap){
+        j["items"].push_back(pair.second.toJson());
+    }
+
+    std::ofstream file(filename);
+    if(!file){
+        std::cerr << "Error opening file for writing: " << filename << std::endl;
+        return;
+    }
+
+    file << j.dump(4);
+    std::cout << "Inventory saved to file: " << filename << std::endl;
+}
+
+void Inventory::loadFromFile(const std::string& filename){
+    json j;
+    std::ifstream file (filename);
+    if(!file.is_open()){
+        std::cerr << "No save file found, starting with an empty inventory. " << filename << std::endl;
+        return;
+    }
+    file >> j;
+
+    itemMap.clear();
+
+    for(const auto& itemJson : j["items"]){
+        Item item = Item::fromJson(itemJson);
+        itemMap[item.getId()] = item;
+    }
+
+    std::cout << "Inventory Loaded from File: " << filename << std::endl;
+
 
 }

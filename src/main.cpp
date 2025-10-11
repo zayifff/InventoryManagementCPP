@@ -10,6 +10,9 @@ int main() {
     Inventory inventory;
 
     cout << "🧾 Inventory Management Application" << endl;
+    inventory.loadFromFile("inventory.json");
+
+
 
     while (true) {
         cout << "\nPlease enter related number for operation:\n";
@@ -63,7 +66,8 @@ int main() {
         }
 
         case 5:
-            cout << "💾 Exiting the application. Goodbye!" << endl;
+            inventory.saveToFile("inventory.json");
+            cout << "Exiting the application. Goodbye!" << endl;
             return 0;
 
         default:

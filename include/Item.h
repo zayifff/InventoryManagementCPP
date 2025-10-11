@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include "nlohmann/json.hpp"
+using json = nlohmann::json;
 
 
 class Item{
@@ -26,6 +28,11 @@ class Item{
         void setPrice(double newPrice);
 
         void displayItem() const;
+
+        json toJson() const;
+        static Item fromJson(const json& j);
+
+
 
     
 };
