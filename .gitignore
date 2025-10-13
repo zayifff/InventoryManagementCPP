@@ -1,0 +1,42 @@
+# This file is used to ignore files which are generated
+# ----------------------------------------------------------------------------
+
+# Build directories
+/build/
+**/build/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+
+# Binaries
+*.exe
+*.dll
+*.so
+*.out
+
+# Logs and JSON data
+*.log
+*.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.user
+*.user.*
+*.swp
+*.bak
+
+# Backup & misc
+*.tmp
+*.old
+
+# Qt Creator / VSCode
+*.pro.user
+*.pro.user.*
+.vscode/
+.idea/
+
+# Ignore auto-generated files
+moc_*
+ui_*
+qrc_*

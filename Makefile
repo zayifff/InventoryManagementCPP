@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -g -Iinclude
+CXXFLAGS = -std=c++17 -Wall -g -Iinclude -Iexternal/include
 
 # Directories
 SRC_DIR = src
@@ -21,7 +21,7 @@ all: $(TARGET)
 # Link all object files
 $(TARGET): $(OBJ)
 	$(CXX) $(OBJ) -o $@
-	@echo "✅ Build successful: $(TARGET)"
+	@echo "Build successful: $(TARGET)"
 
 # Compile .cpp → .o into build/
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
@@ -34,7 +34,7 @@ $(OBJ_DIR):
 # Clean build files
 clean:
 	@rm -rf $(OBJ_DIR) $(TARGET)
-	@echo "🧹 Cleaned build files"
+	@echo "Cleaned build files"
 
 # Rebuild: clean + all
 rebuild: clean all

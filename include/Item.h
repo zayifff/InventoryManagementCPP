@@ -11,6 +11,7 @@ class Item{
         std::string name;
         int quantity;
         double price;
+        // Add threshold, category, supplier info later
 
     
     public:
